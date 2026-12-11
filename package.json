@@ -1,0 +1,20 @@
+{
+  "name": "color-picker",
+  "version": "1.0.0",
+  "description": "Color picker using custom elements and typescript",
+  "main": "ColorPicker.ts",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "esbuild ./ColorPicker.ts --loader:.css=text --loader:.html=text --format=esm --outfile=./dist/ColorPicker.js --bundle --watch",
+    "build": "esbuild ./ColorPicker.ts --loader:.css=text --loader:.html=text --format=esm --outfile=./dist/ColorPicker.js --bundle && tsc -p ./tsconfig.json"
+  },
+  "keywords": [
+    "js",
+    "html",
+    "css",
+    "color"
+  ],
+  "author": "MichaelCoffey6",
+  "license": "ISC"
+}

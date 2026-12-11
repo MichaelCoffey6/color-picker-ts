@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "esModuleInterop": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true,
+    "outDir": "./dist/",
+    "paths": {
+      "/ColorPicker/*": ["./*"],
+      "./ColorPicker.css?raw": ["./ColorPicker.css"],
+      "./ColorPicker.html?raw": ["./ColorPicker.html"]
+    }
+  }
+}
