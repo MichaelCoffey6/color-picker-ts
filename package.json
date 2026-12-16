@@ -7,7 +7,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "esbuild ./ColorPicker.ts --loader:.css=text --loader:.html=text --format=esm --outfile=./dist/ColorPicker.js --bundle --watch",
-    "build": "esbuild ./ColorPicker.ts --loader:.css=text --loader:.html=text --format=esm --outfile=./dist/ColorPicker.js --bundle && tsc -p ./tsconfig.json"
+    "build": "esbuild ./ColorPicker.ts --loader:.css=text --loader:.html=text --format=esm --outfile=./dist/ColorPicker.js --bundle --minify && tsc -p ./tsconfig.json"
   },
   "keywords": [
     "js",
@@ -16,5 +16,8 @@
     "color"
   ],
   "author": "MichaelCoffey6",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@types/react": "^19.3.4"
+  }
 }
