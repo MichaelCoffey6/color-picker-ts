@@ -298,8 +298,8 @@ export class ColorPicker extends HTMLElement {
   }
 
   #colorInp = null as unknown as HTMLInputElement
-  #currColorFormat = ColorFormats.HSLA as ColorFormats
-  #type = PickerTypes.HSLA as PickerTypes
+  #currColorFormat: ColorFormats = ColorFormats.HSLA
+  #type: PickerTypes = PickerTypes.HSLA
   #currText = ""
   
   constructor () {
