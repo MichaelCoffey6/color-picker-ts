@@ -73,5 +73,6 @@ export declare class ColorPicker extends HTMLElement {
     getColor<format extends AllColorFormats>(format: format, type: ColorArr): ColorObjs[format][ColorArr];
     getColor<format extends AllColorFormats>(format: format, type: ColorObj): ColorObjs[format][ColorObj];
     setColor<format extends AllColorFormats>(colorFormat: format, color: ColorObjs[format][ColorArr] | ColorObjs[format][ColorObj] | string): void;
+    get load(): Promise<void>;
 }
 export {};
