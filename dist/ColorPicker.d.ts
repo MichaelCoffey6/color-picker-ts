@@ -4,21 +4,21 @@ type hsvObj = {
     v: number;
     a: number;
 };
-type hsvArr = [h: number, s: number, v: number, a: number];
+type hsvArr = readonly [h: number, s: number, v: number, a: number];
 type hslObj = {
     h: number;
     s: number;
     l: number;
     a: number;
 };
-type hslArr = [h: number, s: number, l: number, a: number];
+type hslArr = readonly [h: number, s: number, l: number, a: number];
 type rgbObj = {
     r: number;
     g: number;
     b: number;
     a: number;
 };
-type rgbArr = [r: number, g: number, b: number, a: number];
+type rgbArr = readonly [r: number, g: number, b: number, a: number];
 interface ColorObjs {
     [AllColorFormats.HSLA]: ColorRes<hslArr, hslObj>;
     [AllColorFormats.HSVA]: ColorRes<hsvArr, hsvObj>;

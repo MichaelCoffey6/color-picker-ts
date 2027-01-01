@@ -2,11 +2,11 @@ import styles from "./ColorPicker.css?raw" with { type: 'text' }
 import html from "./ColorPicker.html?raw" with { type: 'text' }
 
 type hsvObj = { h: number, s: number, v: number, a: number }
-type hsvArr = [ h: number, s: number, v: number, a: number ]
+type hsvArr = readonly [ h: number, s: number, v: number, a: number ]
 type hslObj = { h: number, s: number, l: number, a: number }
-type hslArr = [ h: number, s: number, l: number, a: number ]
+type hslArr = readonly [ h: number, s: number, l: number, a: number ]
 type rgbObj = { r: number, g: number, b: number, a: number }
-type rgbArr = [ r: number, g: number, b: number, a: number ]
+type rgbArr = readonly [ r: number, g: number, b: number, a: number ]
 
 interface ColorObjs {
   [AllColorFormats.HSLA]: ColorRes<hslArr, hslObj>,
@@ -318,7 +318,8 @@ export class ColorPicker extends HTMLElement {
       document.adoptedStyleSheets.push(globalStyleSheet)
       globalStyleSheet.replaceSync(`${tagName} {
         --picker-width: 280px; 
-        width: var(--picker-width)
+        width: var(--picker-width);
+        display: inline-block;
       }`)
     }
 
@@ -333,10 +334,9 @@ export class ColorPicker extends HTMLElement {
   getColor <format extends AllColorFormats> (format: format, type: ColorArr): ColorObjs[format][ColorArr]
   getColor <format extends AllColorFormats> (format: format, type: ColorObj): ColorObjs[format][ColorObj]
   getColor <format extends AllColorFormats> (format: format, type: ColorTypes = ColorTypes.string): ColorObjs[format][ColorArr] | ColorObjs[format][ColorObj] | string {
-    const HSLVA = this.#HSLVA
     const elementType = this.#type
+    const { h, s, l, v, a } = this.#HSLVA
     const { convertions, numToHex } = ColorPicker
-    const { h, s, l, v, a } = HSLVA
 
     if (format === AllColorFormats.HSVA) {
       const [ , sat, val ] = elementType === PickerTypes.HSVA
@@ -387,14 +387,14 @@ export class ColorPicker extends HTMLElement {
     }
     
     if (typeof color === 'string') {
-      color = (color.match(/(0\.\d+|\d+)/g) ?? matchDef).map(Number) as rgbArr | hslArr | hsvArr
+      color = (color.match(/(0\.\d+|\d+)/g) ?? matchDef).map(Number) as unknown as ColorObjs[typeof colorFormat][ColorArr]
     }
 
     if (colorFormat === AllColorFormats.RGBA) {
       color = color as rgbArr | rgbObj
 
-      const [ r, g, b, a ] = Array.isArray(color) 
-        ? color.map(Number) as rgbArr
+      const [ r, g, b, a ] = color instanceof Array
+        ? color.map(Number) as unknown as rgbArr
         : [ color.r, color.g, color.b, color.a ]
 
       const event = new CustomEvent('set-change', { detail: colorFormat })
@@ -410,8 +410,8 @@ export class ColorPicker extends HTMLElement {
     if (colorFormat === AllColorFormats.HSVA) {
       color = color as hsvArr | hsvObj
       
-      const [ h, sat, v, a ] = Array.isArray(color) 
-        ? color.map(Number) as hsvArr
+      const [ h, sat, v, a ] = color instanceof Array
+        ? color.map(Number) as unknown as hsvArr
         : [ color.h, color.s, color.v, color.a ]
       
       const [ , s, l ] = convertions.HSVA2HSLA(h, sat, v, a)
@@ -420,8 +420,8 @@ export class ColorPicker extends HTMLElement {
 
     color = color as hslArr | hslObj
 
-    const [ h, s, l, a ] = Array.isArray(color) 
-      ? color.map(Number) as hslArr
+    const [ h, s, l, a ] = color instanceof Array
+      ? color.map(Number) as unknown as hslArr
       : [ color.h, color.s, color.l, color.a ]
     
     const event = new CustomEvent('set-change', { detail: ColorFormats.HSLA })
@@ -467,7 +467,6 @@ export class ColorPicker extends HTMLElement {
     const smallSlider = $<HTMLDivElement & { id: 'smallSlider' }>(`#${smallSliderType}-slider`, shadowRoot)
     const alphaSlider = $<HTMLDivElement & { id: 'alphaSlider' }>('#alpha-slider', shadowRoot)
     
-
     type planeSlider = typeof smallSlider | typeof alphaSlider
     
     const SlidersRect = {
@@ -590,7 +589,7 @@ export class ColorPicker extends HTMLElement {
       
       const [ r, g, b, alpha = 1, hex ] = isHex
         ? convertions.HEX2RGBA(value)
-        : (value.match(/(0\.\d+|\d+)/g) ?? matchDef).map(Number) as rgbArr
+        : (value.match(/(0\.\d+|\d+)/g) ?? matchDef).map(Number) as unknown as rgbArr
 
       const a = +alpha.toFixed(2)
       const [ h, s, l ] = convertions.RGBA2HSLA(r, g, b, a)
@@ -727,6 +726,10 @@ export class ColorPicker extends HTMLElement {
     bigSlider.addEventListener('pointermove', onMoveBigSlider)
 
     updateColorAssigned()
+
+    currentElement.dispatchEvent(
+      new Event('color-picker-load')
+    )
   }
 };
 
