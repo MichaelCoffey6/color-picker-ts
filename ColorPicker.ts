@@ -301,6 +301,7 @@ export class ColorPicker extends HTMLElement {
   #currColorFormat: ColorFormats = ColorFormats.HSLA
   #type: PickerTypes = PickerTypes.HSLA
   #currText = ""
+  #loadPromise = Promise.withResolvers<void>()
   
   constructor () {
     super()
@@ -727,9 +728,12 @@ export class ColorPicker extends HTMLElement {
 
     updateColorAssigned()
 
-    currentElement.dispatchEvent(
-      new Event('color-picker-load')
-    )
+    currentElement.dispatchEvent(new Event('color-picker-load'))
+    currentElement.#loadPromise.resolve()
+  }
+
+  get load () {
+    return this.#loadPromise.promise
   }
 };
 
